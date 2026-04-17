@@ -18,6 +18,9 @@ export function getExplorersByChain (chain: SupportedChains, explorerAPIs: TExpl
     case BLOCKCHAINS[SupportedChains.Ethgoerli].code:
     case BLOCKCHAINS[SupportedChains.Ethsepolia].code:
       return explorerAPIs.ethereum;
+    case BLOCKCHAINS[SupportedChains.Basemain].code:
+    case BLOCKCHAINS[SupportedChains.Basesepolia].code:
+      return explorerAPIs.base;
     default:
       if (!explorerAPIs.custom?.length) {
         throw new Error('Chain is not natively supported. Use custom explorers to retrieve tx data.');

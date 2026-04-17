@@ -1,6 +1,7 @@
 import {
   BitcoinTransactionAPIArray as BitcoinExplorers,
   EthereumTransactionAPIArray as EthereumExplorers,
+  BaseTransactionAPIArray as BaseExplorers,
   explorerFactory
 } from './explorer.js';
 import { TRANSACTION_APIS } from '../constants/api.js';
@@ -11,6 +12,7 @@ import { type ExplorerAPI, type TExplorerFunctionsArray } from '../models/explor
 export interface TDefaultExplorersPerBlockchain {
   bitcoin: TExplorerFunctionsArray;
   ethereum: TExplorerFunctionsArray;
+  base: TExplorerFunctionsArray;
 }
 
 export type TExplorerAPIs = TDefaultExplorersPerBlockchain & {
@@ -77,7 +79,8 @@ export function overwriteDefaultExplorers(
 export function getDefaultExplorers (explorerAPIs?: ExplorerAPI[]): TDefaultExplorersPerBlockchain {
   return {
     bitcoin: explorerFactory(overwriteDefaultExplorers(explorerAPIs, BitcoinExplorers)),
-    ethereum: explorerFactory(overwriteDefaultExplorers(explorerAPIs, EthereumExplorers))
+    ethereum: explorerFactory(overwriteDefaultExplorers(explorerAPIs, EthereumExplorers)),
+    base: explorerFactory(overwriteDefaultExplorers(explorerAPIs, BaseExplorers))
   };
 }
 
@@ -105,13 +108,14 @@ export function getRPCExplorers (customExplorerAPIs?: ExplorerAPI[]): Partial<TE
 }
 
 export function prepareExplorerAPIs (customExplorerAPIs: ExplorerAPI[]): TExplorerAPIs {
-  const { bitcoin, ethereum } = getDefaultExplorers(customExplorerAPIs);
+  const { bitcoin, ethereum, base } = getDefaultExplorers(customExplorerAPIs);
   const { custom: rpcCustomExplorers } = getRPCExplorers(customExplorerAPIs.filter(e => e.apiType === 'rpc'));
   const restCustomExplorers = explorerFactory(customExplorerAPIs.filter(e => e.apiType !== 'rpc'));
 
   return {
     bitcoin,
     ethereum,
+    base,
     custom: [
       ...rpcCustomExplorers,
       ...restCustomExplorers

@@ -5,6 +5,7 @@ import { SupportedChains } from './supported-chains.js';
 enum BlinkCodes {
   btc = 'btc',
   eth = 'eth',
+  base = 'base',
   mocknet = 'mocknet'
 }
 
@@ -84,6 +85,29 @@ const BLOCKCHAINS: { [chain in SupportedChains]: IBlockchainObject } = {
       raw: `https://sepolia.etherscan.io/getRawTx?tx=${TRANSACTION_ID_PLACEHOLDER}`
     }
   },
+  [SupportedChains.Basemain]: {
+    code: SupportedChains.Basemain,
+    blinkCode: BlinkCodes.base,
+    name: 'Base',
+    prefixes: ['0x'],
+    signatureValue: 'baseMainnet',
+    transactionTemplates: {
+      full: `https://basescan.org/tx/${TRANSACTION_ID_PLACEHOLDER}`,
+      raw: `https://basescan.org/tx/${TRANSACTION_ID_PLACEHOLDER}`
+    }
+  },
+  [SupportedChains.Basesepolia]: {
+    code: SupportedChains.Basesepolia,
+    blinkCode: BlinkCodes.base,
+    name: 'Base Testnet',
+    prefixes: ['0x'],
+    test: true,
+    signatureValue: 'baseSepolia',
+    transactionTemplates: {
+      full: `https://sepolia.basescan.org/tx/${TRANSACTION_ID_PLACEHOLDER}`,
+      raw: `https://sepolia.basescan.org/tx/${TRANSACTION_ID_PLACEHOLDER}`
+    }
+  },
   [SupportedChains.Mocknet]: {
     code: SupportedChains.Mocknet,
     blinkCode: BlinkCodes.mocknet,
@@ -120,7 +144,9 @@ const BLOCKCHAINS: { [chain in SupportedChains]: IBlockchainObject } = {
 
 // TODO: use test boolean from entry?
 function isTestChain (chain: SupportedChains): boolean {
-  return chain !== BLOCKCHAINS.bitcoin.code && chain !== BLOCKCHAINS.ethmain.code;
+  return chain !== BLOCKCHAINS.bitcoin.code
+    && chain !== BLOCKCHAINS.ethmain.code
+    && chain !== BLOCKCHAINS.basemain.code;
 }
 
 export {
